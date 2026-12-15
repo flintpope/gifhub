@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>.rnd</title>
+<!-- FLINT POPE .rnd jump page V.1 — reads pages.txt from the same folder and jumps to a random page -->
+<style>html,body{margin:0;height:100%;background:#000}</style>
+</head>
+<body>
+<script>
+(function(){
+  var SITE = 'https://www.flintpope.uk';
+  function norm(u){
+    u = u.trim();
+    if(u.charAt(0) === '/') u = SITE + u;
+    else if(!/^https?:/i.test(u)) u = 'https://' + u;
+    return u;
+  }
+  function home(){ location.replace(SITE + '/'); }
+  fetch('pages.txt?t=' + Date.now())
+    .then(function(r){ if(!r.ok) throw 0; return r.text(); })
+    .then(function(t){
+      var pages = t.split(/\r?\n/).map(function(l){ return l.trim(); })
+        .filter(function(l){ return l && l.charAt(0) !== '#'; }).map(norm);
+      if(!pages.length) return home();
+      location.replace(pages[Math.floor(Math.random() * pages.length)]);
+    })
+    .catch(home);
+})();
+</script>
+</body>
+</html>
