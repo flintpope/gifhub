@@ -1,0 +1,23 @@
+# FLINT POPE page list for the .rnd button
+# One page address per line. Blank lines and lines starting with # are ignored.
+# Full addresses (https://www.flintpope.uk/radio) or short ones (/radio) both work.
+
+https://www.flintpope.uk/
+map
+blunt-sky
+weirdsea
+mahjong
+cube
+card
+city
+factory
+rabbithole
+rabbitrabbit
+game
+app
+mountain
+poland
+radio
+stretch
+head
+
